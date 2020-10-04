@@ -50,3 +50,17 @@ docker-compose.prod.yml
 > O MongoDB possui uma imagem Docker oficial, ela é suficiente pra gente e portante não precisamos buildá-la.
 
 Cada serviço, `backend` e `frontend` possui um `Dockerfile` próprio (que é o arquivo necessário para construir a imagem do serviço), um README próprio, `.gitignore` e por aí vai...
+
+## Autenticação
+Pensando numa estrutura simples e suficientemente segura para autenticação e autorização, acabamos por deixar uma arquitetura com a API _stateless_ em relação à sessão do usuário e pra isso usamos [JSON Web Tokens](https://jwt.io/introduction/).
+
+### Gerando o JWT
+O _token_ é basicamente uma sequência de símbolos que possui alguns dados "escondidos" e que podem ser descobertos a partir de um _SECRET_. Assim que a autenticação via _email/senha_ é feita, o `backend` gera um _token_ a partir desse _SECRET_ usado para _encoding_ do _token_. Esse _token_ então é enviado como resposta ao request de login e armazenado como `cookie` do navegador. Dessa forma, todo request feito pelo navegador já manda automaticamente os _cookies_ associados àquele domínio e a API valida esse _token_ (se possui autorização pra acessar algum recurso ou se o token expirou e é necessário fazer login novamente, por exemplo).
+
+### Refresh Token
+De acordo com o padrão de arquitetura de autenticação utilizando JWT, é interessante ter também um `refresh-token`, isto é, um _token_ para gerar um novo _token_. A ideia é que o _token_ padrão tenha expiração bem curta (alguns minutos) e que seja renovado depois da expiração utilizando o _refresh-token_ para validação. Dessa forma, o usuário só precisa fazer login novamente quando o _refresh-token_ é expirado, e aí nesse caso ele pode ter uma expiração bem maior (alguns dias no nosso caso). No `frontend`, assim que o _token_ do usuário expira após alguns minutos, todo próximo request feito retornaria um erro de `401 UNAUTHORIZED`, certo? Certo! Para evitar isso, o que acontece é que assim que um erro desse tipo é retornado, um novo request é feito pra renovar o _token_, e caso o _refresh-token_ ainda seja válido, um novo _token_ é retornado pro cliente, e o request original é feito novamente. Uma observação importante é que esse fluxo fica totalmente transparente pro usuário.
+
+### Usando cookies
+Uma necessidade que surge utilizando essa arquitetura é a de armazenar e lidar com o _token_ no `frontend`. E em geral, existem 2 maneiras para isso: usando o _Local Storage_ e _Cookies_. Preferimos utilizar cookies nesse caso pois eles são muito convenientes de lidar na API e também mais seguros, pois não são manipulados via JavaScript no `frontend`. Na prática, sempre assumimos que um usuário está logado na aplicação. Assim que o `frontend` é montado, fazemos uma requisição pra ver se há algum _token_ como cookie e se esse _token_ é valido. Caso nenhum _token_ tenha sido enviado ou o _token_ enviado tenha expirado (o `refresh-token` no caso), deslogamos o usuário e removemos os cookies pela API.
+
+[Esse guia](https://hasura.io/blog/best-practices-of-using-jwt-with-graphql/) explica muito bem alguns dos conceitos citados sobre JWT (apesar de ser aplicado com GraphQL, os conceitos da arquitetura e fluxo são os mesmos).
