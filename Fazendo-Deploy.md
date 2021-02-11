@@ -23,7 +23,7 @@ docker-compose -f docker-compose.prod.yml push
   - Essa parte agora ocorre no nosso servidor. Caso você tenha uma chave SSH em `~/.ssh/id_rsa.pub` e ela esteja configurada no servidor, entre com o seguinte comando:
 
 ```
-ssh -i ~/.ssh/id_rsa.pub root@{IP do servidor}
+ssh -i ~/.ssh/id_rsa.pub root@<IP-do-servidor>
 ```
 
   - Com acesso ao servidor, agora entre na pasta `ales-website` e a atualize as imagens Docker com o comando:
