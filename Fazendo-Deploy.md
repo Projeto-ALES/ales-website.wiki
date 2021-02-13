@@ -20,11 +20,8 @@ docker-compose -f docker-compose.prod.yml push
 > Tenha certeza que você está logado na conta do DockerHub do ALES
 
 2. `Pull + Update`
-  - Essa parte agora ocorre no nosso servidor. Caso você tenha uma chave SSH em `~/.ssh/id_rsa.pub` e ela esteja configurada no servidor, entre com o seguinte comando:
+  - Essa parte agora ocorre no nosso servidor. Caso você não tenha acesso (ou não sabe se possui), dá um conferida [aqui](https://github.com/Projeto-ALES/ales-website/wiki/Acesso-ao-servidor).
 
-```
-ssh -i ~/.ssh/id_rsa.pub root@<IP-do-servidor>
-```
 
   - Com acesso ao servidor, agora entre na pasta `ales-website` e a atualize as imagens Docker com o comando:
 
