@@ -1,3 +1,5 @@
+> Atualmente o repositório está configurado pra fazer o deploy de forma automática após um _Pull Request_ pra `master` ser aprovado. As instruções a seguir servem pra fazer um deploy manual, caso seja necessário em algum momento.
+
 O processo de deploy do site pro nosso servidor consiste basicamente de duas etapas: **(1)** `build` + `push` das imagens Docker para o nosso `DockerHub` e **(2)** `pull` da imagens + `update` dos services no servidor.
 
 1. `Build + Push`
