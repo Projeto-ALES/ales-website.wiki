@@ -41,6 +41,13 @@ Para executar então a pipeline de testes:
 
 1. Crie uma pasta `test` dentro da pasta `.env` com os arquivos `app.env` e `db.env`
 
+```
+.env/
+  test/
+    db.env
+    app.env
+```
+
 No arquivo `db.env` coloque:
 
 ```
