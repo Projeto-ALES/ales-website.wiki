@@ -37,7 +37,33 @@ Existem, claro, outros tipos de testes que não são cobertos por funcionalidade
 Para rodar a pipeline de testes da API, é necessário ter [Docker](https://www.docker.com/) e [Docker Compose](https://docs.docker.com/compose/install/) instalados.
 
 Explicando sobre o fluxo, no fundo o que precisamos é ter uma instância da API para rodar o comando de testes `yarn test` e uma instância do banco de dados simular a interação da API com ele e para persistir os dados durante a execução dos testes. Portanto, existe um arquivo `docker-compose.test.yml` que nos possibilita subir essas 2 instâncias de uma maneira fácil.
-Para executar então a pipeline de testes, basta rodar o comando:
+Para executar então a pipeline de testes:
+
+1. Crie uma pasta `test` dentro da pasta `.env` com os arquivos `app.env` e `db.env`
+
+No arquivo `db.env` coloque:
+
+```
+MONGO_INITDB_ROOT_USERNAME=test
+MONGO_INITDB_ROOT_PASSWORD=test
+```
+
+No arquivo `app.env` coloque:
+
+```
+MONGO_INITDB_ROOT_USERNAME=test
+MONGO_INITDB_ROOT_PASSWORD=test
+MONGO_DATABASE=test
+MONGO_HOSTNAME=db_test
+
+TOKEN_SECRET=<algum-token-gerado>
+REFRESH_TOKEN_SECRET=<algum-refresh-token-gerado>
+
+NODE_ENV=test
+PORT=8000
+```
+
+2. Rode o comando:
 
 ```sh
 docker-compose -f docker-compose.test.yml up --build backend
