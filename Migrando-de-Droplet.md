@@ -30,10 +30,10 @@ Se tiver tudo certo, clique em `Create Droplet`. Agora vc pode visualizar as inf
 
 Ufa! Agora vem a parte divertida :tada: Acesse o servidor (idealmente via SSH) e siga os passos:
 
-1. Clone o repositório do projeto (no fundo só precisamos do arquivo `docker-compose.prod.yml` mas é mais fácil dar clone no projeto todo)
-2. Entre na pasta com `cd ales-website` e crie uma pasta `secrets` com `mkdir secrets`. Essa pasta vai ter basicamente os mesmos arquivos da pasta `secrets` do servidor antigo. Você pode criar 1 por 1 com `echo "secret" > nome-do-arquivo.secret`, em que `secret` é a credencial/senha especificada no arquivo. No arquivo `docker-compose.prod.yml` tem especificado todos os secrets que devem ser criados.
+1. Clone o repositório do projeto (no fundo só precisamos do arquivo `docker-stack.yml` mas é mais fácil dar clone no projeto todo)
+2. Entre na pasta com `cd ales-website` e crie uma pasta `secrets` com `mkdir secrets`. Essa pasta vai ter basicamente os mesmos arquivos da pasta `secrets` do servidor antigo. Você pode criar 1 por 1 com `echo "secret" > nome-do-arquivo.secret`, em que `secret` é a credencial/senha especificada no arquivo. No arquivo `docker-stack.yml` tem especificado todos os secrets que devem ser criados.
 3. Configure as credenciais do Docker Hub no servidor com `docker login projetoales`, pressione Enter e entre com a senha da conta do Docker Hub logo em seguida
-4. Baixe as imagens especificadas no `docker-compose.prod.yml` com `docker-compose -f docker-compose.prod.yml pull`
+4. Baixe as imagens especificadas no `docker-stack.yml` com `docker-compose -f docker-stack.yml pull`
 5. E finalmente rode o comando `docker stack deploy -c docker-stack.yml stack_ales` e reze pra tudo rodar sem erros :crossed_fingers:
 
 Pra verificar, vc pode tanto listar os serviços e seus respectivos status com `docker stack services ales_stack` quanto abrir no navegador o endereço IP do Droplet.
